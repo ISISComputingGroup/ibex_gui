@@ -2262,7 +2262,7 @@ new_macros = DataUtil.createMacrosInput(True)
 
 if ioc_name == "GALIL" or ioc_name == "GALILMUL":
     macros = display.getPropertyValue("macros").getMacrosMap()
-    motor_controller_num = macros.get("M")[-4:-2]
+    motor_controller_num = macros.get("MOTOR_PV")[-4:-2]
     new_macros.put("M", motor_controller_num)
     ScriptUtil.openOPI(widget, "../galil/galil.opi", 1, new_macros)
 elif ioc_name == "TC":
@@ -2469,7 +2469,7 @@ ioc_name = PVUtil.getString(pvs[0]).split("_")[0]
 if ioc_name == "TC":
     widget.setPropertyValue("visible", True)
 ]]></scriptText>
-          <pv trig="true">$(M)_IOCNAME</pv>
+          <pv trig="true">$(MOTOR_PV)_IOCNAME</pv>
         </path>
       </scripts>
       <show_units>false</show_units>
@@ -2523,7 +2523,7 @@ ioc_name = PVUtil.getString(pvs[0]).split("_")[0]
 if ioc_name == "TC":
     widget.setPropertyValue("visible", True)
 ]]></scriptText>
-          <pv trig="true">$(M)_IOCNAME</pv>
+          <pv trig="true">$(MOTOR_PV)_IOCNAME</pv>
         </path>
       </scripts>
       <show_scrollbar>false</show_scrollbar>
