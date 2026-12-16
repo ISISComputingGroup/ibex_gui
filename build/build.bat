@@ -2,7 +2,7 @@ setlocal
 cd /d %~dp0
 
 REM We bundle our own JRE with the client, this is where it is
-set "JRELOCATION=\\isis.cclrc.ac.uk\inst$\Kits$\CompGroup\ICP\ibex_client_jdk-25.0.3+9"
+set "JRELOCATION=\\isis.cclrc.ac.uk\inst$\Kits$\CompGroup\ICP\ibex_client-jdk-25.0.5.10002"
 set "LOCAL_JRE_LOCATION=%~dp0jdk"
 
 set "TARGET_DIR=%3"
@@ -29,6 +29,9 @@ set "PATH=%M2%;%PATH%"
 
 SET "JAVA_HOME=%LOCAL_JRE_LOCATION%"
 set "PATH=%JAVA_HOME%\bin;%PATH%"
+
+REM need to add cmd /c as it exists shell otherwise
+cmd /c mvn --version
 
 REM temporarily disable checks as workaround for JDK CEN header issue
 set "JAVA_TOOL_OPTIONS=-Djdk.util.zip.disableZip64ExtraFieldValidation=true"
