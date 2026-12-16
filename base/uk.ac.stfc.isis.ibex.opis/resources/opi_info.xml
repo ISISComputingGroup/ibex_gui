@@ -4301,7 +4301,7 @@
           <macro>
             <name>PT100</name>
             <description>The PV prefix for a Eurotherm/Moxa linked PT100 in use. e.g., EUROTHRM_01:A01, MOXA12XX_01:CH0</description>
-            <default/>
+            <default>EUROTHRM_01:A01<default/>
           </macro>
           <macro>
             <name>CCD100</name>
