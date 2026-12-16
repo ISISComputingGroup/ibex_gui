@@ -9,6 +9,5 @@ Require-Bundle: org.junit;bundle-version="4.11.0",
  org.hamcrest,
  org.mockito.mockito-core;bundle-version="4.7.0",
  net.bytebuddy.byte-buddy;bundle-version="1.12.13",
- net.bytebuddy.byte-buddy-agent;bundle-version="1.12.13",
- org.objenesis;bundle-version="3.2.0"
+ net.bytebuddy.byte-buddy-agent;bundle-version="1.12.13"
 Automatic-Module-Name: uk.ac.stfc.isis.ibex.journal.tests
