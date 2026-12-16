@@ -30,6 +30,9 @@ set "PATH=%M2%;%PATH%"
 SET "JAVA_HOME=%LOCAL_JRE_LOCATION%"
 set "PATH=%JAVA_HOME%\bin;%PATH%"
 
+REM need to add cmd /c as it exists shell otherwise
+cmd /c mvn --version
+
 REM temporarily disable checks as workaround for JDK CEN header issue
 set "JAVA_TOOL_OPTIONS=-Djdk.util.zip.disableZip64ExtraFieldValidation=true"
 
