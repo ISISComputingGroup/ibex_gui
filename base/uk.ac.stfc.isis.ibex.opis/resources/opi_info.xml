@@ -4286,5 +4286,34 @@
         </macros>
       </value>
     </entry>
+    <entry>
+      <key>High T and P Cell</key>
+      <value>
+        <type>UNKNOWN</type>
+        <path>high_tp_cell.opi</path>
+        <description>High Temperature and Pressure Cell for Reflectometry</description>
+        <macros>
+          <macro>
+            <name>JULABO</name>
+            <description>The PV prefix for the Julabo in use.</description>
+            <default>JULABO_01</default>
+          </macro>
+          <macro>
+            <name>PT100</name>
+            <description>The PV prefix for a Eurotherm/Moxa linked PT100 in use. e.g., EUROTHRM_01:A01, MOXA12XX_01:CH0</description>
+            <default>EUROTHRM_01:A01</default>
+          </macro>
+          <macro>
+            <name>CCD100</name>
+            <description>The PV prefix for the CCD100 in use.</description>
+            <default>CCD100_01</default>
+          </macro>
+        </macros>
+        <categories>
+          <category>Pressure sensors</category>
+          <category>Temperature controllers</category>
+        </categories>
+      </value>
+    </entry>
   </opis>
 </descriptions>
