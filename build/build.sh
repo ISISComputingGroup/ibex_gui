@@ -23,9 +23,3 @@ cp --dereference -r ${JAVA_HOME} "$TOPPATH/base/uk.ac.stfc.isis.ibex.e4.client.p
 clientbuild="$TOPPATH/base/uk.ac.stfc.isis.ibex.e4.client.product/target/products/ibex.product/linux/gtk/x86_64"
 echo "Client built in $clientbuild"
 
-pydir=`python get_python_write_dir.py $clientbuild`
-
-mkdir -p $pydir
-( cd $pydir; tar -xzf /misc/babylon/Scratch/IBEX/Linux/genie_python.tgz )
-## link caRepeater so in path
-( cd $pydir/lib/python3.*/site-packages; ln -sf ../../../bin/caRepeater . )

@@ -1,3 +1,3 @@
 #!/bin/sh
 set -o errexit
-/usr/local/genie_python/bin/python3 -m unittest discover .
+uv run --no-project --python 3.13 --with-requirements requirements.txt python -m unittest discover .
