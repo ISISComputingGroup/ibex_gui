@@ -29,15 +29,10 @@ set "PATH=%JAVA_HOME%\bin;%PATH%"
 REM temporarily disable checks as workaround for JDK CEN header issue
 set "JAVA_TOOL_OPTIONS=-Djdk.util.zip.disableZip64ExtraFieldValidation=true"
 
-if "%PYTHON3%" == "" (
-	set "PYTHON3=C:\Instrument\Apps\Python3\python.exe"
-	set "PYTHON_HOME=C:\Instrument\Apps\Python3"
-)
-
 call %~dp0run_python_support_tests.bat
 if %errorlevel% neq 0 exit /b %errorlevel%
  
-%PYTHON3% .\check_build.py ..\base\
+uv run --no-project --python 3.13 .\check_build.py ..\base\
 if %errorlevel% neq 0 exit /b %errorlevel%
 
 
@@ -95,12 +90,6 @@ if %errorlevel% geq 4 (
     @echo Failed to copy JRE across
     exit /b 1
 )
-
-REM Copy python into the client
-%PYTHON3% get_python_write_dir.py %sensible_build_dir% > Output
-set /p PythonWriteDir=<Output
-call copy_python.bat %PythonWriteDir%
-if %errorlevel% neq 0 exit /b %errorlevel%
 
 @echo Script generator built in %sensible_build_dir%
 

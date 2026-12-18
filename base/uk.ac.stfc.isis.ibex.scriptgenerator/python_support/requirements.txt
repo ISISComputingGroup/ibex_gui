@@ -3,3 +3,8 @@ gitpython
 jinja2
 py4j
 pyhamcrest
+# On Windows, PyPI's CaChannel has no wheels for recent Pythons: use ISIS's fork and EPICS build, as ibex_jupyter does.
+# On Linux, PyPI's CaChannel uses caffi; pip finds that out while building it, but uv needs it listed.
+caffi ; sys_platform != "win32"
+CaChannel @ git+https://github.com/ISISComputingGroup/CaChannel.git ; sys_platform == "win32"
+epicscorelibs @ https://github.com/ISISComputingGroup/epicscorelibs/releases/download/epicscorelibs-7.0.7.99.1.2-isis/epicscorelibs-7.0.7.99.1.2-cp313-cp313-win_amd64.whl ; sys_platform == "win32"

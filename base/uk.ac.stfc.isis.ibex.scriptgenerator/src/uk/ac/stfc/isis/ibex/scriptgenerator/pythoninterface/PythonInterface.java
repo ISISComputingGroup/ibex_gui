@@ -186,7 +186,7 @@ public class PythonInterface extends ModelObject {
 
 	/**
 	 * 
-	 * @return The path to the bundled python 3 interpreter.
+	 * @return The path to the python 3 interpreter (the Jupyter scripting environment).
 	 */
 	private String python3InterpreterPath() {
 		return PreferenceSupplier.getPythonPath();
