@@ -5,13 +5,6 @@
          point="org.eclipse.ui.views">
       <view
             allowMultiple="true"
-            class="uk.ac.stfc.isis.ibex.ui.graphing.MatplotlibOpiTargetView"
-            id="uk.ac.stfc.isis.ibex.ui.graphing.MatplotlibOpiTargetView"
-            name="Matplotlib"
-            restorable="true">
-      </view>
-      <view
-            allowMultiple="true"
             class="uk.ac.stfc.isis.ibex.ui.reflectometry.ReflectometryFrontPanelTargetView"
             id="uk.ac.stfc.isis.ibex.ui.reflectometry.ReflectometryFrontPanelTargetView"
             name="Reflectometry Front Panel View"
@@ -80,17 +73,6 @@
             name="Reflectometry Advanced View"
             restorable="true">
       </view>
-   </extension>
-   <extension point="org.eclipse.ui.handlers">
-      <handler class="uk.ac.stfc.isis.ibex.ui.scripting.InterruptScript"
-      commandId="uk.ac.stfc.isis.ibex.ui.scripting.KillScript">
-	     <activeWhen>
-	       <with variable="activeWorkbenchWindow.activePerspective">
-	          <equals value="uk.ac.stfc.isis.ibex.client.e4.product.perspective.reflectometry">
-	         </equals>
-	      </with>
-	   </activeWhen>
-      </handler>
    </extension>
 
 </plugin>

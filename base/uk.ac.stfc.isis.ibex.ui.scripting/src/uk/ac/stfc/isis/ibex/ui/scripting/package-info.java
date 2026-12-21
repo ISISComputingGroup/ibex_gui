@@ -17,7 +17,7 @@
  */
 
 /**
- * Provides the classes to allow pydev console to be placed in ibex.
+ * Provides the scripting view: an embedded web view onto the local Jupyter scripting server.
  */
 
 package uk.ac.stfc.isis.ibex.ui.scripting;

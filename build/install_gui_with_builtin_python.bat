@@ -16,14 +16,6 @@ REM Copy the Client files across
 set APPSDIR=C:\Instrument\Apps
 set CLIENTDIR=%APPSDIR%\Client_E4
 
-REM Copy the pydev command history file to temp so it can be copied back in after deploy (otherwise it is overwritten) 
-set "GENIECMDLOGFILE=history.py"
-set "GENIECMDLOGDIR=%CLIENTDIR%\workspace\.metadata\.plugins\org.python.pydev.shared_interactive_console"
-if exist "%GENIECMDLOGDIR%\%GENIECMDLOGFILE%" (
-	@echo Copying pydev history file before copying client
-	robocopy "%GENIECMDLOGDIR%" "%TEMP%" "%GENIECMDLOGFILE%" /IS /NFL /NDL /NP /NC /NS /LOG:NUL
-)
-
 if exist "%CLIENTDIR%" rd /s /q %CLIENTDIR%
 REM try with long path prefix. Note that we haven't added it
 REM directly to APPSDIR as we may need to check APPSDIR for UNC path and
@@ -60,12 +52,6 @@ if !errcode! GEQ 4 (
 
 REM fix java RMI remote connection 
 @echo -Djava.rmi.server.hostname=%COMPUTERNAME%>>%CLIENTDIR%\ibex-client.ini
-
-REM re-copy the pydev command history file back if it exists
-if exist "%TEMP%\%GENIECMDLOGFILE%" (
-	@echo Moving pydev history file to client
-	robocopy "%TEMP%" "%GENIECMDLOGDIR%" "%GENIECMDLOGFILE%" /MOV /NFL /NDL /NP /NC /NS /LOG:NUL
-)
 
 REM Copy EPICS_UTILS across
 @echo %TIME% epics utils install started

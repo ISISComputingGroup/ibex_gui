@@ -20,7 +20,6 @@
 package uk.ac.stfc.isis.ibex.ui.mainmenu.instrument;
 
 import org.eclipse.e4.core.di.annotations.Execute;
-import org.eclipse.jface.dialogs.MessageDialog;
 import org.eclipse.jface.window.Window;
 import org.eclipse.swt.widgets.Shell;
 import org.eclipse.ui.PlatformUI;
@@ -28,7 +27,6 @@ import org.eclipse.ui.PlatformUI;
 //import uk.ac.stfc.isis.ibex.alarm.AlarmConnectionCloser;
 import uk.ac.stfc.isis.ibex.instrument.InstrumentInfo;
 import uk.ac.stfc.isis.ibex.ui.mainmenu.MainMenuUI;
-import uk.ac.stfc.isis.ibex.ui.scripting.Consoles;
 
 /**
  * Handles the changing of the instrument pointed.
@@ -54,14 +52,14 @@ public class InstrumentHandler {
     }
 
     /**
-     * Get the user to select an instrument and confirm closing python console
-     * windows if necessary.
+     * Get the user to select an instrument.
+     *
+     * Scripting sessions run in a Jupyter server that is independent of the GUI, so they are
+     * not affected by switching instrument.
      * 
      * @return selected instrument; null for do not switch instrument
      */
     private InstrumentInfo getUserSelectedInstrument() {
-        final Consoles consoles = Consoles.getDefault();
-        InstrumentInfo selected;
         Shell shell = PlatformUI.getWorkbench().getActiveWorkbenchWindow().getShell();
         InstrumentDialog dialog = new InstrumentDialog(shell);
 
@@ -69,21 +67,6 @@ public class InstrumentHandler {
             return null;
         }
 
-        selected = dialog.selectedInstrument();
-        if (selected == null) {
-            return null;
-        }
-
-        if (consoles.anyActive()) {
-            if (!shouldCloseAllConsoles(dialog)) {
-                return null;
-            }
-        }
-        return selected;
-    }
-
-    private boolean shouldCloseAllConsoles(InstrumentDialog dialog) {
-        return MessageDialog.openConfirm(dialog.getShell(), "Confirm Instrument Switch",
-                "All console scripting sessions for this instrument will be closed.\nWould you like to continue?");
+        return dialog.selectedInstrument();
     }
 }

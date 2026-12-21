@@ -84,7 +84,7 @@
       </children>
     </sharedElements>
     <sharedElements xsi:type="basic:PartStack" xmi:id="_yrd0QBH9Eeq6Ie-xR-8O0g" elementId="uk.ac.stfc.isis.ibex.e4.client.partstack.35" selectedElement="_SDyz8BH8Eeq6Ie-xR-8O0g">
-      <children xsi:type="basic:Part" xmi:id="_SDyz8BH8Eeq6Ie-xR-8O0g" elementId="org.eclipse.ui.console.ConsoleView" contributionURI="bundleclass://org.eclipse.ui.workbench/org.eclipse.ui.internal.e4.compatibility.CompatibilityView" label="scripting console"/>
+      <children xsi:type="basic:Part" xmi:id="_SDyz8BH8Eeq6Ie-xR-8O0g" elementId="uk.ac.stfc.isis.ibex.ui.scripting.ScriptingView" contributionURI="bundleclass://uk.ac.stfc.isis.ibex.ui.scripting/uk.ac.stfc.isis.ibex.ui.scripting.ScriptingView" label="Scripting"/>
     </sharedElements>
     <trimBars xmi:id="_-fkTUGMWEeecC_eSNHqaWg" elementId="uk.ac.stfc.isis.ibex.e4.client.trimbar.0" side="Left">
       <children xsi:type="menu:ToolControl" xmi:id="__XZ6QGMWEeecC_eSNHqaWg" elementId="uk.ac.stfc.isis.ibex.e4.client.toolcontrol.0" contributionURI="bundleclass://uk.ac.stfc.isis.ibex.e4.ui.perspectiveswitcher/uk.ac.stfc.isis.ibex.e4.ui.perspectiveswitcher.views.PerspectiveSwitcherView"/>
@@ -412,19 +412,7 @@
         </children>
       </children>
       <children xsi:type="basic:PartSashContainer" xmi:id="_iXuBl5IBEe-V38_cTZ3ImQ" elementId="uk.ac.stfc.isis.ibex.e4.client.partsashcontainer.14" containerData="70" horizontal="true">
-        <children xsi:type="advanced:Placeholder" xmi:id="_iXuBmJIBEe-V38_cTZ3ImQ" elementId="uk.ac.stfc.isis.ibex.e4.client.placeholder.17" containerData="50" ref="_yrd0QBH9Eeq6Ie-xR-8O0g"/>
-        <children xsi:type="basic:PartStack" xmi:id="_iXuBmZIBEe-V38_cTZ3ImQ" elementId="uk.ac.stfc.isis.ibex.e4.client.partstack.32" toBeRendered="false" containerData="50">
-          <children xsi:type="basic:Part" xmi:id="_iXuBmpIBEe-V38_cTZ3ImQ" elementId="uk.ac.stfc.isis.ibex.ui.graphing.MatplotlibOpiTargetView" toBeRendered="false" contributionURI="bundleclass://org.eclipse.ui.workbench/org.eclipse.ui.internal.e4.compatibility.CompatibilityView" label="Plot" closeable="true"/>
-          <children xsi:type="basic:Part" xmi:id="_iXuBm5IBEe-V38_cTZ3ImQ" elementId="uk.ac.stfc.isis.ibex.ui.graphing.BackgroundScriptOpiTargetView" toBeRendered="false" contributionURI="bundleclass://org.eclipse.ui.workbench/org.eclipse.ui.internal.e4.compatibility.CompatibilityView" label="Background Plot"/>
-        </children>
-        <children xsi:type="basic:PartStack" xmi:id="_iXuBnJIBEe-V38_cTZ3ImQ" elementId="uk.ac.stfc.isis.ibex.e4.client.partstack.36" toBeRendered="false" containerData="50">
-          <children xsi:type="basic:Part" xmi:id="_iXuBnZIBEe-V38_cTZ3ImQ" elementId="uk.ac.stfc.isis.ibex.e4.client.part.scripting.matplotlib" toBeRendered="false" contributionURI="bundleclass://uk.ac.stfc.isis.ibex.ui.graphing/uk.ac.stfc.isis.ibex.ui.graphing.websocketview.MatplotlibAllPrimaryFiguresView" label="Matplotlib Primary Figures" closeable="true">
-            <properties key="FigureNumber" value="1"/>
-          </children>
-          <children xsi:type="basic:Part" xmi:id="_iXuBnpIBEe-V38_cTZ3ImQ" elementId="uk.ac.stfc.isis.ibex.e4.client.part.scripting.matplotlib_secondary" toBeRendered="false" contributionURI="bundleclass://uk.ac.stfc.isis.ibex.ui.graphing/uk.ac.stfc.isis.ibex.ui.graphing.websocketview.MatplotlibAllSecondaryFiguresView" label="Matplotlib Secondary Figures" closeable="true">
-            <properties key="FigureNumber" value="1"/>
-          </children>
-        </children>
+        <children xsi:type="advanced:Placeholder" xmi:id="_iXuBmJIBEe-V38_cTZ3ImQ" elementId="uk.ac.stfc.isis.ibex.e4.client.placeholder.17" ref="_yrd0QBH9Eeq6Ie-xR-8O0g"/>
       </children>
     </children>
   </snippets>
@@ -610,10 +598,6 @@
           <children xsi:type="basic:Part" xmi:id="_iX2kgJIBEe-V38_cTZ3ImQ" elementId="uk.ac.stfc.isis.ibex.ui.reflectometry.ReflectometryConstantsTargetView" contributionURI="bundleclass://org.eclipse.ui.workbench/org.eclipse.ui.internal.e4.compatibility.CompatibilityView" label="Constants" iconURI=""/>
           <children xsi:type="basic:Part" xmi:id="_iX2kgZIBEe-V38_cTZ3ImQ" elementId="uk.ac.stfc.isis.ibex.ui.reflectometry.ReflectometryErrorLogTargetView" contributionURI="bundleclass://org.eclipse.ui.workbench/org.eclipse.ui.internal.e4.compatibility.CompatibilityView" label="Error Log" iconURI=""/>
           <children xsi:type="basic:Part" xmi:id="_iX2kgpIBEe-V38_cTZ3ImQ" elementId="uk.ac.stfc.isis.ibex.ui.reflectometry.ReflectometryAdvancedTargetView" contributionURI="bundleclass://org.eclipse.ui.workbench/org.eclipse.ui.internal.e4.compatibility.CompatibilityView" label="Advanced" iconURI=""/>
-          <children xsi:type="basic:Part" xmi:id="_iX2kg5IBEe-V38_cTZ3ImQ" elementId="uk.ac.stfc.isis.ibex.ui.graphing.MatplotlibOpiTargetView" toBeRendered="false" contributionURI="bundleclass://org.eclipse.ui.workbench/org.eclipse.ui.internal.e4.compatibility.CompatibilityView" label="Plot"/>
-          <children xsi:type="basic:Part" xmi:id="_iX2khJIBEe-V38_cTZ3ImQ" elementId="uk.ac.stfc.isis.ibex.e4.client.part.reflectometry.matplotlib" contributionURI="bundleclass://uk.ac.stfc.isis.ibex.ui.graphing/uk.ac.stfc.isis.ibex.ui.graphing.websocketview.MatplotlibAllPrimaryFiguresView" label="Matplotlib Primary Figures" closeable="true">
-            <properties key="FigureNumber" value="1"/>
-          </children>
         </children>
       </children>
     </children>

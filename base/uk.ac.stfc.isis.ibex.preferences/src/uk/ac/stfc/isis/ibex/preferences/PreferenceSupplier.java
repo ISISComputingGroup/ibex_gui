@@ -19,27 +19,17 @@
 
 package uk.ac.stfc.isis.ibex.preferences;
 
-import java.io.IOException;
 import java.util.Optional;
-import java.net.URL;
-import java.nio.file.Files;
 import java.nio.file.Paths;
 
 import org.eclipse.core.runtime.Platform;
 import org.eclipse.core.runtime.preferences.IPreferencesService;
-
-import uk.ac.stfc.isis.ibex.logger.IsisLog;
-import org.apache.commons.lang.SystemUtils;
-import org.apache.logging.log4j.Logger;
-import org.eclipse.core.runtime.FileLocator;
-import org.eclipse.core.runtime.Path;
 
 /**
  * Supplies the details for the IBEX preference page.
  */
 public class PreferenceSupplier {
 	
-	private static final Logger LOG = IsisLog.getLogger(PreferenceSupplier.class);
 	
 	private final IPreferencesService preferenceService;
 	
@@ -59,110 +49,19 @@ public class PreferenceSupplier {
 	}
 	
     /**
-     * The preference setting for the location of EPICS base.
+     * The python in the Jupyter scripting server's virtual environment (deployed by ansible, see
+     * the jupyter_server role in ansible-playbooks).
      */
-    private static final String EPICS_BASE_DIRECTORY = "epics_base_directory";
+    private static final String JUPYTER_ENV_PYTHON_PATH_WINDOWS = "C:\\Instrument\\Apps\\jupyter\\.venv\\Scripts\\python.exe";
 
-    /**
-     * The default for the location of EPICS base.
-     */
-    private static final String DEFAULT_EPICS_BASE_DIRECTORY = "c:\\Instrument\\Apps\\EPICS\\base\\master\\bin\\windows-x64";
-
-    /**
-     * The preference setting for the location of Python.
-     */
-    private static final String PYTHON_INTERPRETER_PATH = "python_interpreter_path";
-    
-    /**
-     * The relative path to the bundled Python.
-     */
-    private static final String PYTHON_RELATIVE_PATH_WINDOWS = "/resources/Python3/python.exe";
-    
-    /**
-     * The relative path to the bundled Python.
-     */
-    private static final String PYTHON_RELATIVE_PATH_LINUX = "/resources/Python3/bin/python";
-    
-    /**
-     * The path to the instrument/developer's genie python on windows.
-     */
-	private static final String DEFAULT_PYTHON_3_INTERPRETER_PATH_WINDOWS = "C:\\Instrument\\Apps\\Python3\\python.exe";
-	
-
-    /**
-     * The path to the instrument/developer's genie python on linux.
-     */
-    private static final String DEFAULT_PYTHON_3_INTERPRETER_PATH_LINUX = "/usr/local/ibex/genie_python/bin";
-    
 	/**
-	 * Gets the installed Python, unless it hasn't been bundled and then gets the Python bundled with the gui.
+	 * Gets the python to use for the script generator (in the GUI and standalone): the Jupyter scripting environment.
 	 * 
 	 * @return The string path to the python executable.
-	 * @throws IOException if python could not be found.
 	 */
 	public static String getPythonPath() {
-	    String pythonPath, relPath;
-	    
-	    if (SystemUtils.IS_OS_WINDOWS) {
-	        pythonPath = Path.forWindows(DEFAULT_PYTHON_3_INTERPRETER_PATH_WINDOWS).toOSString();
-	        relPath = PYTHON_RELATIVE_PATH_WINDOWS;
-	    } else {
-	        pythonPath = Path.forPosix(DEFAULT_PYTHON_3_INTERPRETER_PATH_LINUX).toOSString();
-	        relPath = PYTHON_RELATIVE_PATH_LINUX;
-	    }
-	    
-		if (Files.exists(Paths.get(pythonPath))) {
-			LOG.info("getDefaultPythonPath found python at: " + pythonPath);
-		} else {
-			try {
-				pythonPath = relativePathToFull(relPath);
-				LOG.info("getDefaultPythonPath found python at: " + pythonPath);
-			} catch (IOException e) {
-				LOG.error("Bundled Python not found");
-			}
-			
-		}
-		return pythonPath;
+		return JUPYTER_ENV_PYTHON_PATH_WINDOWS;
 	}
-
-	
-	/**
-	 * Gets the full path to a file given the path relative to this plugin.
-	 * 
-	 * @param relativePath The path of the file relative to this plugin.
-	 * @return The full path.
-	 * @throws IOException if the file could not be found.
-	 */
-	private static String relativePathToFull(String relativePath) throws IOException {
-		try {
-			URL resourcePath = PreferenceSupplier.class.getResource(relativePath);
-			String fullPath = FileLocator.resolve(resourcePath).getPath();
-			return Path.forWindows(fullPath).toOSString();
-		} catch (NullPointerException e) {
-			throw new IOException("Cannot find python on relative path: " + relativePath);
-		}
-	}
-    
-    /**
-     * The preference setting for the location of genie_python.
-     */
-    private static final String GENIE_PYTHON_DIRECTORY = "genie_python_directory";
-
-    /**
-     * The default for the location of genie_python.
-     */
-    private static final String DEFAULT_GENIE_PYTHON_DIRECTORY_WINDOWS = "C:\\Instrument\\Apps\\Python3\\Lib\\site-packages\\genie_python";
-    private static final String DEFAULT_GENIE_PYTHON_DIRECTORY_LINUX = "/usr/local/ibex/genie_python/lib/python3.6/site-packages";
-    
-    /**
-     * The preference setting for the location of EPICS utils.
-     */
-    private static final String EPICS_UTILS_DIRECTORY = "epics_utils_directory";
-
-    /**
-     * The default for the location of EPICS utils.
-     */
-    private static final String DEFAULT_EPICS_UTILS_DIRECTORY = "C:\\Instrument\\Apps\\EPICS_UTILS";
 
     /**
      * The overall preferences name.
@@ -243,51 +142,7 @@ public class PreferenceSupplier {
 	private boolean getBoolean(String name, boolean def) {
 		return preferenceService.getBoolean(PREFERENCE_NODE, name, def, null);
 	}
-		
-    /**
-     * Gets the preference setting for EPICS base directory.
-     * 
-     * @return the setting (uses default if not set)
-     */
-	public String epicsBase() {
-		return getString(EPICS_BASE_DIRECTORY, DEFAULT_EPICS_BASE_DIRECTORY);
-	}
-	
-    /**
-     * Gets the preference setting for Python directory.
-     * 
-     * @return the setting (uses default if not set)
-     */
-	public String pythonInterpreterPath() {
-	    if (SystemUtils.IS_OS_WINDOWS) {
-		return getString(PYTHON_INTERPRETER_PATH, DEFAULT_PYTHON_3_INTERPRETER_PATH_WINDOWS);
-            } else { 
-		return getString(PYTHON_INTERPRETER_PATH, DEFAULT_PYTHON_3_INTERPRETER_PATH_LINUX);
-           }
-	}
-    
-	/**
-     * Gets the preference setting for genie_python directory.
-     * 
-     * @return the setting (uses default if not set)
-     */
-	public String geniePythonPath() {
-	    if (SystemUtils.IS_OS_WINDOWS) {
-		return getString(GENIE_PYTHON_DIRECTORY, DEFAULT_GENIE_PYTHON_DIRECTORY_WINDOWS);
-            } else {
-		return getString(GENIE_PYTHON_DIRECTORY, DEFAULT_GENIE_PYTHON_DIRECTORY_LINUX);
-            }
-	}
-	
-	/**
-     * Gets the preference for the EPICS_UTIL directory.
-     * 
-     * @return the setting (uses default if not set)
-     */
-	public String epicsUtilsPath() {
-		return getString(EPICS_UTILS_DIRECTORY, DEFAULT_EPICS_UTILS_DIRECTORY);
-	}
-	
+
 	/**
 	 * Gets the preference location for temporary files.
 	 * 
